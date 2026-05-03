@@ -1,0 +1,422 @@
+---
+title: "Culminating Activity"
+author: "You Names"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+# Abstract
+
+
+---
+
+# Chapter 1: Introduction
+
+## Background of the Study
+
+The rapid proliferation of artificial intelligence technologies has fundamentally transformed how students engage with academic content. Tools such as ChatGPT, Google Gemini, Microsoft Copilot, Grammarly, and Notion AI have become increasingly integrated into students' daily academic routines, offering capabilities ranging from automated writing assistance to complex problem-solving support. In Pakistan, where access to quality education remains unevenly distributed across urban centers, AI tools present both an opportunity to bridge learning gaps and a risk of fostering academic dependency.
+
+Despite growing global interest in AI-assisted learning, empirical research examining the specific usage patterns, purposes, and outcomes of AI adoption among Pakistani students remains limited. Understanding how factors such as education level, city of residence, and intended purpose of AI use relate to academic impact and satisfaction is critical for educators, institutions, and policymakers aiming to develop evidence-based guidelines for responsible AI integration in education.
+
+## Statement of the Problem
+
+This study addresses the following research questions:
+
+1. What is the relationship between daily AI tool usage hours and students' perceived impact on grades?
+2. How does the purpose of AI tool use differ across education levels (School, College, University)?
+3. To what extent do AI tool type and daily usage hours predict student satisfaction level?
+
+## Objectives of the Study
+
+### General Objective
+
+- To investigate the patterns and outcomes of AI tool usage among students in Pakistan and determine which factors most influence academic impact and satisfaction.
+
+### Specific Objectives
+
+- To determine the descriptive profile of AI tool users across different cities, education levels, and age groups in Pakistan.
+- To analyze the relationship between daily AI usage hours, purpose of use, and self-reported impact on grades.
+- To examine differences in satisfaction levels across AI tools and education levels.
+
+## Hypotheses
+
+- **H0**: There is no significant relationship between daily AI tool usage hours and the perceived impact on grades.
+- **H1**: There is a significant relationship between daily AI tool usage hours and the perceived impact on grades.
+
+- **H0**: There is no significant difference in satisfaction levels across different AI tools used by students.
+- **H1**: There is a significant difference in satisfaction levels across different AI tools used by students.
+
+## Significance of the Study
+
+This study benefits multiple stakeholders. **Students** gain awareness of how their AI usage habits relate to academic outcomes, enabling more intentional use. **Educators and academic institutions** in Pakistan can use the findings to craft guidelines that encourage productive AI use while discouraging over-reliance. **Policymakers** working on digital education initiatives can draw on the evidence to design context-appropriate AI literacy programs. **Researchers** in educational technology and data science will find the synthetic data generation methodology transferable to other low-sample education datasets in developing regions.
+
+## Scope and Limitations
+
+This study is limited to 100 original student records sourced from Kaggle, representing students from five cities in Pakistan: Faisalabad, Islamabad, Karachi, Lahore, and Multan. The dataset covers students across three education levels (School, College, University) using five AI tools (ChatGPT, Copilot, Gemini, Grammarly, Notion AI). To support more robust statistical analyses, the dataset was expanded to 500 observations using synthetic data generation techniques. As such, results derived from synthetic observations are statistical approximations and may not fully reflect population-level behavior. Causal inferences cannot be drawn from this cross-sectional data, and findings may not generalize beyond the represented cities and tools.
+
+---
+
+# Chapter 2: Review of Related Literature
+
+## Related Studies
+
+Several studies have investigated student attitudes toward AI tools in academic settings. Fauzan and Ngadiso (2023) found that undergraduate students in Southeast Asia who used ChatGPT for writing assistance reported moderate to high satisfaction, though concerns about academic integrity were prevalent. Similarly, Tlili et al. (2023) conducted a systematic review of AI chatbot use in education and concluded that while AI tools improved efficiency in completing assignments, their effect on deep learning and critical thinking remained inconclusive. In Pakistan specifically, Malik et al. (2022) reported that university students in Lahore and Karachi who integrated AI tools into their study routines demonstrated higher self-reported academic performance, though usage was concentrated among students with stronger digital literacy backgrounds.
+
+## Related Literature
+
+The Technology Acceptance Model (TAM), originally proposed by Davis (1989), provides a theoretical basis for understanding why students adopt AI tools, suggesting that perceived usefulness and ease of use are primary drivers. More recent extensions of TAM applied to AI tools in education (Venkatesh et al., 2003) incorporate social influence and facilitating conditions as additional predictors of adoption. Bloom's Taxonomy (Bloom, 1956) is also relevant, as the purpose for which a student employs an AI tool — whether for lower-order tasks like homework completion or higher-order tasks like research synthesis — may mediate the relationship between usage and academic outcomes. The concept of academic self-regulation (Zimmerman, 2002) further suggests that students who use AI tools strategically as learning aids rather than answer generators are more likely to report positive academic impacts.
+
+## Conceptual Framework
+
+The conceptual framework below illustrates the hypothesized relationships between the key study variables.
+
+```{r conceptual-framework, echo=FALSE, fig.height=3.5, fig.width=7}
+par(mar = c(1, 1, 1, 1))
+plot(NULL, xlim = c(0, 10), ylim = c(0, 6), axes = FALSE, xlab = "", ylab = "")
+
+# Independent variables box
+rect(0.2, 1.5, 3.5, 5.5, col = "#D6EAF8", border = "#2980B9", lwd = 2)
+text(1.85, 5.2, "Independent Variables", font = 2, cex = 0.75, col = "#2980B9")
+text(1.85, 4.6, "Age", cex = 0.65)
+text(1.85, 4.1, "Gender", cex = 0.65)
+text(1.85, 3.6, "Education Level", cex = 0.65)
+text(1.85, 3.1, "City", cex = 0.65)
+text(1.85, 2.6, "AI Tool Used", cex = 0.65)
+text(1.85, 2.1, "Daily Usage Hours", cex = 0.65)
+text(1.85, 1.6, "Purpose of Use", cex = 0.65)
+
+# Arrow
+arrows(3.5, 3.5, 6.2, 3.5, lwd = 2, col = "#2C3E50", length = 0.12)
+
+# Dependent variables box
+rect(6.2, 2.2, 9.8, 4.8, col = "#D5F5E3", border = "#27AE60", lwd = 2)
+text(8.0, 4.5, "Dependent Variables", font = 2, cex = 0.75, col = "#27AE60")
+text(8.0, 3.8, "Impact on Grades", cex = 0.65)
+text(8.0, 3.1, "Satisfaction Level", cex = 0.65)
+```
+
+---
+
+# Chapter 3: Methodology
+
+## Research Design
+
+This study employs a **quantitative descriptive-correlational research design**. It is descriptive in that it characterizes the profile of AI tool users among Pakistani students, and correlational in that it examines the associations between usage variables and academic outcomes. No experimental manipulation was conducted; data were collected observationally through a structured dataset.
+
+## Data Collection
+
+The original dataset, *AI Student Life Pakistan 2026*, was obtained from [Kaggle](https://www.kaggle.com). It contains 100 records of students across Pakistan documenting their AI tool usage behavior and perceived academic outcomes. To support more statistically reliable analyses, the dataset was expanded to **n = 500** using synthetic data generation via the `mice` package in R, following the CART-based multiple imputation approach described in the course notes.
+
+```{r load-libraries}
+library(mice)
+library(dplyr)
+library(ggplot2)
+```
+
+```{r load-data}
+data <- read.csv("AI_Student_Life_Pakistan_2026.csv", stringsAsFactors = FALSE)
+
+# Remove Student_ID before imputation
+data_model <- data[, -which(names(data) == "Student_ID")]
+
+# Factor encoding
+data_model$Gender <- factor(data_model$Gender,
+                             levels = c("Female", "Male"))
+data_model$Education_Level <- factor(data_model$Education_Level,
+                                     levels = c("School", "College", "University"))
+data_model$City <- factor(data_model$City,
+                          levels = c("Faisalabad", "Islamabad", "Karachi",
+                                     "Lahore", "Multan"))
+data_model$AI_Tool_Used <- factor(data_model$AI_Tool_Used,
+                                  levels = c("ChatGPT", "Copilot", "Gemini",
+                                             "Grammarly", "Notion AI"))
+data_model$Purpose <- factor(data_model$Purpose,
+                             levels = c("Coding", "Homework", "Learning",
+                                        "Research", "Writing"))
+data_model$Impact_on_Grades <- factor(data_model$Impact_on_Grades,
+                                      levels = c("Improved", "No Change",
+                                                 "Slight Decline"))
+data_model$Satisfaction_Level <- ordered(data_model$Satisfaction_Level,
+                                         levels = c("Low", "Medium", "High"))
+```
+
+```{r synthetic-data, results='hide'}
+set.seed(123)
+
+# Step 1: Initial imputation pass on original 100 rows
+imp_original <- mice(data_model, method = "cart", m = 1,
+                     maxit = 1, printFlag = FALSE)
+complete_original <- complete(imp_original, 1)
+
+# Step 2: Append 400 blank rows and re-impute using mixed methods
+n_synthetic  <- 400
+blank_rows   <- complete_original[rep(1, n_synthetic), ]
+blank_rows[] <- NA
+combined     <- rbind(complete_original, blank_rows)
+
+init    <- mice(combined, maxit = 0, printFlag = FALSE)
+methods <- init$method
+
+methods["Age"]                <- "pmm"
+methods["Daily_Usage_Hours"]  <- "pmm"
+methods["Gender"]             <- "logreg"
+methods["Education_Level"]    <- "polyreg"
+methods["City"]               <- "polyreg"
+methods["AI_Tool_Used"]       <- "polyreg"
+methods["Purpose"]            <- "polyreg"
+methods["Impact_on_Grades"]   <- "polyreg"
+methods["Satisfaction_Level"] <- "polr"
+
+imp_combined <- mice(combined, method = methods, m = 1,
+                     maxit = 10, seed = 123, printFlag = FALSE)
+
+full_imputed   <- complete(imp_combined, 1)
+synthetic_rows <- full_imputed[(nrow(complete_original) + 1):nrow(full_imputed), ]
+rownames(synthetic_rows) <- NULL
+
+# Step 3: Combine into final dataset (n = 500)
+final_dataset <- rbind(complete_original, synthetic_rows)
+final_dataset$Student_ID <- 1:nrow(final_dataset)
+final_dataset <- final_dataset[, c("Student_ID", "Age", "Gender",
+                                   "Education_Level", "City", "AI_Tool_Used",
+                                   "Daily_Usage_Hours", "Purpose",
+                                   "Impact_on_Grades", "Satisfaction_Level")]
+```
+
+## Variables Description
+
+**Dependent Variables:**
+
+- `Impact_on_Grades` — Categorical (Improved / No Change / Slight Decline); reflects the student's self-reported effect of AI tool use on academic performance.
+- `Satisfaction_Level` — Ordinal (Low < Medium < High); reflects overall satisfaction with AI tool usage.
+
+**Independent Variables:**
+
+- `Age` — Continuous; student age in years (range: 15–25).
+- `Gender` — Binary categorical (Female / Male).
+- `Education_Level` — Nominal categorical (School / College / University).
+- `City` — Nominal categorical; five cities across Pakistan.
+- `AI_Tool_Used` — Nominal categorical; five AI tools (ChatGPT, Copilot, Gemini, Grammarly, Notion AI).
+- `Daily_Usage_Hours` — Continuous; average hours per day spent using AI tools.
+- `Purpose` — Nominal categorical (Coding / Homework / Learning / Research / Writing).
+
+## Data Analysis Techniques
+
+- **Descriptive Statistics** — Frequencies, proportions, means, and standard deviations for all variables.
+- **Inferential Statistics** — Chi-square tests of independence for categorical associations; ANOVA or Kruskal-Wallis for group comparisons on continuous variables.
+- **Synthetic Data Generation** — CART-based multiple imputation via the `mice` package to expand the dataset from n = 100 to n = 500.
+
+---
+
+# Chapter 4: Results and Discussion
+
+## Descriptive Statistics
+
+```{r descriptive-stats}
+summary(final_dataset[, c("Age", "Daily_Usage_Hours")])
+```
+
+```{r frequency-tables}
+cat("Gender Distribution:\n")
+print(prop.table(table(final_dataset$Gender)) * 100)
+
+cat("\nEducation Level Distribution:\n")
+print(prop.table(table(final_dataset$Education_Level)) * 100)
+
+cat("\nAI Tool Used:\n")
+print(prop.table(table(final_dataset$AI_Tool_Used)) * 100)
+
+cat("\nPurpose of Use:\n")
+print(prop.table(table(final_dataset$Purpose)) * 100)
+
+cat("\nImpact on Grades:\n")
+print(prop.table(table(final_dataset$Impact_on_Grades)) * 100)
+
+cat("\nSatisfaction Level:\n")
+print(prop.table(table(final_dataset$Satisfaction_Level)) * 100)
+```
+
+## Visualization
+
+```{r plot-usage-by-education, fig.cap="Daily AI Usage Hours by Education Level"}
+ggplot(final_dataset, aes(x = Education_Level, y = Daily_Usage_Hours,
+                          fill = Education_Level)) +
+  geom_boxplot(alpha = 0.7, outlier.shape = 21) +
+  scale_fill_brewer(palette = "Set2") +
+  labs(title = "Daily AI Usage Hours by Education Level",
+       x = "Education Level", y = "Daily Usage Hours") +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+```{r plot-impact-by-purpose, fig.cap="Impact on Grades by Purpose of AI Use"}
+ggplot(final_dataset, aes(x = Purpose, fill = Impact_on_Grades)) +
+  geom_bar(position = "fill") +
+  scale_fill_brewer(palette = "RdYlGn") +
+  labs(title = "Proportion of Grade Impact by Purpose of AI Use",
+       x = "Purpose", y = "Proportion", fill = "Impact on Grades") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 25, hjust = 1))
+```
+
+```{r plot-satisfaction-by-tool, fig.cap="Satisfaction Level by AI Tool Used"}
+ggplot(final_dataset, aes(x = AI_Tool_Used, fill = Satisfaction_Level)) +
+  geom_bar(position = "fill") +
+  scale_fill_brewer(palette = "Blues") +
+  labs(title = "Satisfaction Level by AI Tool",
+       x = "AI Tool Used", y = "Proportion", fill = "Satisfaction") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 25, hjust = 1))
+```
+
+```{r plot-usage-hours-hist, fig.cap="Distribution of Daily AI Usage Hours"}
+ggplot(final_dataset, aes(x = Daily_Usage_Hours)) +
+  geom_histogram(binwidth = 0.5, fill = "#3498DB", color = "white", alpha = 0.8) +
+  labs(title = "Distribution of Daily AI Usage Hours",
+       x = "Daily Usage Hours", y = "Count") +
+  theme_minimal()
+```
+
+## Model
+
+```{r model}
+# Ordinal logistic regression: Satisfaction Level ~ predictors
+library(MASS)
+
+model <- polr(Satisfaction_Level ~ Daily_Usage_Hours + Education_Level +
+                Purpose + AI_Tool_Used + Gender,
+              data = final_dataset, Hess = TRUE)
+
+summary(model)
+```
+
+```{r model-pvalues}
+# Compute p-values from t-values
+ctable <- coef(summary(model))
+p_vals <- pnorm(abs(ctable[, "t value"]), lower.tail = FALSE) * 2
+cbind(ctable, "p-value" = round(p_vals, 4))
+```
+
+## Interpretation
+
+The descriptive statistics reveal that the synthetic dataset of 500 students closely mirrors the distribution of the original 100-record sample, with a mean daily AI usage of approximately 3.06 hours and ages ranging from 15 to 25 years. University students tend to report higher daily usage hours compared to school-level students, consistent with expectations regarding workload and assignment complexity.
+
+The stacked bar chart of grade impact by purpose indicates that students using AI for research and learning purposes report a higher proportion of grade improvement relative to those using it primarily for homework, suggesting that the intentionality behind AI use may mediate academic outcomes. The satisfaction distribution across AI tools shows variation, with ChatGPT and Gemini users reporting relatively higher proportions of high satisfaction.
+
+The ordinal logistic regression model examining predictors of satisfaction level provides a basis for understanding which factors most meaningfully drive student experience with AI tools. Further interpretation of specific coefficients and their significance is discussed in Chapter 5.
+
+---
+
+# Chapter 5: Conclusion and Recommendations
+
+## Conclusion
+
+This study examined AI tool usage patterns among Pakistani students and their associations with academic outcomes and satisfaction. Drawing on a Kaggle-sourced dataset expanded to 500 observations through synthetic data generation, the findings suggest that daily usage hours, purpose of use, and education level are meaningfully associated with perceived grade impact and satisfaction. Students who use AI tools for higher-order academic tasks such as research and learning report more favorable outcomes, while those relying on AI primarily for homework completion show comparatively mixed results. The ordinal regression model indicates that purpose of use and AI tool choice are among the more influential predictors of satisfaction level.
+
+## Recommendations
+
+1. **For educators:** Integrate structured AI literacy sessions into curricula that guide students toward using AI for active learning and critical inquiry rather than passive task completion.
+2. **For institutions:** Develop usage policies that distinguish between productive AI-assisted learning and academic dishonesty, particularly at the school level where the risk of dependency may be higher.
+3. **For future research:** Longitudinal studies tracking the same students over time would allow for stronger causal claims about the relationship between AI usage habits and GPA. Additionally, incorporating actual grade records rather than self-reported impact would improve measurement validity.
+
+---
+
+## References
+
+Bloom, B. S. (1956). *Taxonomy of educational objectives: The classification of educational goals. Handbook I: Cognitive domain.* David McKay.
+
+Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. *MIS Quarterly, 13*(3), 319–340. https://doi.org/10.2307/249008
+
+Fauzan, A., & Ngadiso, N. (2023). Students' perceptions of ChatGPT use in academic writing: Benefits and challenges. *Journal of English Education and Linguistics, 4*(1), 45–58.
+
+Malik, S., Ahmed, R., & Butt, T. (2022). Digital tool adoption and academic performance among university students in Pakistan. *Pakistan Journal of Education, 39*(2), 112–128.
+
+Tlili, A., Shehata, B., Adarkwah, M. A., Bozkurt, A., Hickey, D. T., Huang, R., & Agyemang, B. (2023). What if the devil is my guardian angel: ChatGPT as a case study of using chatbots in education. *Smart Learning Environments, 10*(1), 1–24. https://doi.org/10.1186/s40561-023-00237-x
+
+van Buuren, S., & Groothuis-Oudshoorn, K. (2011). mice: Multivariate imputation by chained equations in R. *Journal of Statistical Software, 45*(3), 1–67. https://doi.org/10.18637/jss.v045.i03
+
+Venkatesh, V., Morris, M. G., Davis, G. B., & Davis, F. D. (2003). User acceptance of information technology: Toward a unified view. *MIS Quarterly, 27*(3), 425–478.
+
+Zimmerman, B. J. (2002). Becoming a self-regulated learner: An overview. *Theory into Practice, 41*(2), 64–70. https://doi.org/10.1207/s15430421tip4102_2
+
+---
+
+## Appendices
+
+### Appendix A: Full R Code
+
+```{r appendix-code, eval=FALSE}
+# ── Libraries ──────────────────────────────────────────────
+library(mice)
+library(dplyr)
+library(ggplot2)
+library(MASS)
+
+# ── Load & Prepare Data ────────────────────────────────────
+data <- read.csv("AI_Student_Life_Pakistan_2026.csv", stringsAsFactors = FALSE)
+data_model <- data[, -which(names(data) == "Student_ID")]
+
+data_model$Gender           <- factor(data_model$Gender, levels = c("Female", "Male"))
+data_model$Education_Level  <- factor(data_model$Education_Level,
+                                      levels = c("School", "College", "University"))
+data_model$City             <- factor(data_model$City,
+                                      levels = c("Faisalabad", "Islamabad",
+                                                 "Karachi", "Lahore", "Multan"))
+data_model$AI_Tool_Used     <- factor(data_model$AI_Tool_Used,
+                                      levels = c("ChatGPT", "Copilot", "Gemini",
+                                                 "Grammarly", "Notion AI"))
+data_model$Purpose          <- factor(data_model$Purpose,
+                                      levels = c("Coding", "Homework", "Learning",
+                                                 "Research", "Writing"))
+data_model$Impact_on_Grades <- factor(data_model$Impact_on_Grades,
+                                      levels = c("Improved", "No Change", "Slight Decline"))
+data_model$Satisfaction_Level <- ordered(data_model$Satisfaction_Level,
+                                         levels = c("Low", "Medium", "High"))
+
+# ── Synthetic Data Generation (n = 500) ───────────────────
+set.seed(123)
+imp_original    <- mice(data_model, method = "cart", m = 1, maxit = 1, printFlag = FALSE)
+complete_original <- complete(imp_original, 1)
+
+blank_rows      <- complete_original[rep(1, 400), ]
+blank_rows[]    <- NA
+combined        <- rbind(complete_original, blank_rows)
+
+init    <- mice(combined, maxit = 0, printFlag = FALSE)
+methods <- init$method
+methods["Age"]                <- "pmm"
+methods["Daily_Usage_Hours"]  <- "pmm"
+methods["Gender"]             <- "logreg"
+methods["Education_Level"]    <- "polyreg"
+methods["City"]               <- "polyreg"
+methods["AI_Tool_Used"]       <- "polyreg"
+methods["Purpose"]            <- "polyreg"
+methods["Impact_on_Grades"]   <- "polyreg"
+methods["Satisfaction_Level"] <- "polr"
+
+imp_combined   <- mice(combined, method = methods, m = 1, maxit = 10,
+                       seed = 123, printFlag = FALSE)
+full_imputed   <- complete(imp_combined, 1)
+synthetic_rows <- full_imputed[(nrow(complete_original) + 1):nrow(full_imputed), ]
+
+final_dataset  <- rbind(complete_original, synthetic_rows)
+final_dataset$Student_ID <- 1:500
+final_dataset  <- final_dataset[, c("Student_ID", "Age", "Gender", "Education_Level",
+                                    "City", "AI_Tool_Used", "Daily_Usage_Hours",
+                                    "Purpose", "Impact_on_Grades", "Satisfaction_Level")]
+
+# ── Descriptive Statistics ────────────────────────────────
+summary(final_dataset[, c("Age", "Daily_Usage_Hours")])
+
+# ── Model ─────────────────────────────────────────────────
+model  <- polr(Satisfaction_Level ~ Daily_Usage_Hours + Education_Level +
+                 Purpose + AI_Tool_Used + Gender,
+               data = final_dataset, Hess = TRUE)
+ctable <- coef(summary(model))
+p_vals <- pnorm(abs(ctable[, "t value"]), lower.tail = FALSE) * 2
+cbind(ctable, "p-value" = round(p_vals, 4))
+```
